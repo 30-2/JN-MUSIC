@@ -70,6 +70,29 @@ body{background:radial-gradient(ellipse at 75% 5%,rgba(28,76,130,.19),transparen
 .player button:disabled,.player input:disabled{opacity:.32;cursor:not-allowed;filter:saturate(.35)}
 .player .playing-art{background:radial-gradient(circle at 50% 45%,#182c40,#070b11);border:1px solid rgba(150,190,230,.2);color:#a9c8e8}
 .side-now .mini-art{background:radial-gradient(circle at 50% 45%,#182c40,#070b11);border:1px solid rgba(150,190,230,.2);color:#a9c8e8}
+
+/* JN MUSIC — flowing silver / ice light architecture */
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.72;background:
+linear-gradient(116deg,transparent 0 11.8%,rgba(132,190,242,.0) 12%,rgba(155,207,255,.12) 12.08%,rgba(224,241,255,.42) 12.13%,rgba(110,174,235,.12) 12.19%,transparent 12.28% 100%),
+linear-gradient(151deg,transparent 0 26.4%,rgba(131,189,243,.0) 26.55%,rgba(149,204,255,.22) 26.62%,rgba(235,247,255,.48) 26.67%,rgba(111,169,224,.13) 26.73%,transparent 26.84% 100%),
+linear-gradient(72deg,transparent 0 43.8%,rgba(131,189,243,.0) 43.95%,rgba(135,193,247,.15) 44.02%,rgba(232,246,255,.4) 44.07%,rgba(103,165,222,.12) 44.13%,transparent 44.24% 100%),
+linear-gradient(132deg,transparent 0 61.1%,rgba(131,189,243,.0) 61.25%,rgba(135,193,247,.2) 61.32%,rgba(232,246,255,.45) 61.37%,rgba(103,165,222,.12) 61.43%,transparent 61.54% 100%),
+linear-gradient(18deg,transparent 0 78.3%,rgba(131,189,243,.0) 78.45%,rgba(135,193,247,.14) 78.52%,rgba(232,246,255,.35) 78.57%,rgba(103,165,222,.1) 78.63%,transparent 78.74% 100%),
+radial-gradient(ellipse at 18% 20%,rgba(91,158,225,.11),transparent 30%),
+radial-gradient(ellipse at 82% 72%,rgba(91,158,225,.09),transparent 32%)}
+body:after{content:"";position:fixed;inset:-40% -60%;z-index:-1;pointer-events:none;opacity:.32;background:linear-gradient(112deg,transparent 47%,rgba(168,211,255,.0) 48%,rgba(168,211,255,.16) 48.08%,rgba(242,250,255,.34) 48.13%,rgba(120,182,244,.08) 48.2%,transparent 48.32%);transform:translateX(-18%);animation:jnLightDrift 24s ease-in-out infinite alternate}
+@keyframes jnLightDrift{0%{transform:translate3d(-5%,1%,0)}100%{transform:translate3d(5%,-1%,0)}}
+.welcome,.panel,.originals-panel,.side-now,.player{position:relative;overflow:hidden}
+.welcome:before,.panel:before,.originals-panel:before,.side-now:before,.player:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,transparent 0 18%,rgba(180,218,255,0) 24%,rgba(180,218,255,.1) 24.08%,rgba(246,251,255,.24) 24.13%,rgba(133,190,246,.07) 24.2%,transparent 24.28% 68%,rgba(180,218,255,.09) 68.08%,rgba(246,251,255,.2) 68.13%,transparent 68.22%);opacity:.48}
+.welcome:after{border-color:rgba(191,221,255,.28);box-shadow:0 0 50px rgba(92,159,224,.22),inset -22px -12px 45px rgba(75,127,185,.16),0 0 0 30px rgba(94,151,213,.04),0 0 0 60px rgba(94,151,213,.025)}
+.panel,.originals-panel{box-shadow:inset 0 1px rgba(232,245,255,.035),0 10px 35px rgba(0,0,0,.16)}
+.nav button.active{position:relative;overflow:hidden}
+.nav button.active:after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:linear-gradient(180deg,transparent,#e6f4ff,transparent);box-shadow:0 0 12px #a8d5ff}
+.btn,.btn.secondary{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:-60%;bottom:-60%;left:-70%;width:32%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transition:left .65s ease}
+.btn:hover:after{left:145%}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}.btn:after{transition:none}}
 </style>
 </head>
 <body>
