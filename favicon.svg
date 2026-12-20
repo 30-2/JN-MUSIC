@@ -1,15 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08091b"/><stop offset="1" stop-color="#11103a"/></linearGradient>
- <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b45cff"/><stop offset=".52" stop-color="#635cff"/><stop offset="1" stop-color="#35c9ff"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#c9d3ff"/><stop offset="1" stop-color="#8b79ff"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171044"/><stop offset="1" stop-color="#080b20"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c48cff"/><stop offset=".55" stop-color="#7861ff"/><stop offset="1" stop-color="#52c8ff"/></linearGradient>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<circle cx="256" cy="256" r="218" fill="none" stroke="url(#neon)" stroke-width="9" filter="url(#glow)"/>
-<path d="M70 340C125 420 260 426 414 292c43-38 43-90 3-104-55-20-140 26-201 77" fill="none" stroke="url(#neon)" stroke-width="15" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M308 75v91c-12-9-30-9-43 0-17 12-18 34-2 44 17 10 44 1 51-18 3-7 3-14 3-20V103l72-18v66" fill="none" stroke="url(#neon)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
-<text x="256" y="315" text-anchor="middle" font-family="Georgia,serif" font-size="190" font-weight="bold" letter-spacing="-22" fill="url(#metal)" stroke="#aebaff" stroke-width="2">JN</text>
-<path d="M105 388h302" stroke="url(#neon)" stroke-width="4" opacity=".85"/>
-<text x="256" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="35" letter-spacing="11" fill="#e8eaff">JN MUSIC</text>
+<rect width="64" height="64" rx="16" fill="url(#b)"/>
+<rect x="2" y="2" width="60" height="60" rx="15" fill="none" stroke="url(#g)" stroke-width="2"/>
+<path d="M16 18v22c0 7 4 10 10 10 7 0 11-5 11-12V18h-8v20c0 3-1 5-3 5s-3-2-3-5V18zm26 0v32h8V31l8 19h4V18h-8v18l-8-18z" fill="#f3f0ff"/>
 </svg>
