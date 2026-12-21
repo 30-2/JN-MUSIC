@@ -207,14 +207,14 @@ const saveLists=()=>{localStorage.setItem('jn-playlists',JSON.stringify(playlist
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'0:00';
 let visualContext=null,visualAnalyser=null,visualSource=null,visualFrame=0;
-let visualHeights=new Float32Array(120),visualRunning=false;
+let visualHeights=new Float32Array(120),visualRunning=false,visualDraw=null;
 function startBeatVisualizer(){
  const canvas=$('sideBeatVisualizer'),Ctx=window.AudioContext||window.webkitAudioContext;
  if(!canvas||!Ctx)return;
  try{
   if(!visualContext){visualContext=new Ctx();visualAnalyser=visualContext.createAnalyser();visualAnalyser.fftSize=2048;visualAnalyser.minDecibels=-88;visualAnalyser.maxDecibels=-12;visualAnalyser.smoothingTimeConstant=.72;visualSource=visualContext.createMediaElementSource(audio);visualSource.connect(visualAnalyser);visualAnalyser.connect(visualContext.destination);}
   if(visualContext.state==='suspended')visualContext.resume();
-  if(visualRunning)return;visualRunning=true;
+  if(visualRunning){if(!visualFrame&&visualDraw)visualFrame=requestAnimationFrame(visualDraw);return;}visualRunning=true;
   const ctx=canvas.getContext('2d'),bins=new Uint8Array(visualAnalyser.frequencyBinCount),N=120;
   if(visualHeights.length!==N)visualHeights=new Float32Array(N);
   const draw=()=>{
@@ -246,10 +246,10 @@ function startBeatVisualizer(){
    const energy=visualHeights.reduce((a,b)=>a+b,0);
    if(!audio.paused&&!audio.ended||energy>.018){visualFrame=requestAnimationFrame(draw);}else{visualRunning=false;visualFrame=0;}
   };
-  draw();
- }catch(err){visualRunning=false;console.warn('Audio visualizer unavailable',err);}
+  visualDraw=draw;draw();
+ }catch(err){visualRunning=false;visualDraw=null;console.warn('Audio visualizer unavailable',err);}
 }
-function stopBeatVisualizer(){if(visualRunning&&!visualFrame)visualFrame=requestAnimationFrame(()=>startBeatVisualizer());}
+function stopBeatVisualizer(){if(visualRunning&&!visualFrame&&visualDraw)visualFrame=requestAnimationFrame(visualDraw);}
 
 function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2400)}
 function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
